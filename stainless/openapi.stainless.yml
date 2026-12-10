@@ -30,6 +30,10 @@ resources:
     methods:
       retrieve: get /api/where/current-time.json
 
+  metrics:
+    methods:
+      retrieve: get /api/where/metrics.json
+
   stops_for_location:
     methods:
       list:

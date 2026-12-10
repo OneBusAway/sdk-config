@@ -272,6 +272,27 @@ paths:
                     required:
                       - data
 
+  /api/where/metrics.json:
+    get:
+      tags:
+        - default
+      summary: metrics
+      description: Per-agency health of the server's real-time feeds, as scraped by monitoring tools such as the OBA watchdog. Every map is keyed by agency ID.
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ResponseWrapper'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MetricsResponse'
+                    required:
+                      - data
+
   /api/where/stops-for-location.json:
     get:
       tags:
@@ -1376,6 +1397,90 @@ components:
       properties:
         entry:
           $ref: '#/components/schemas/CurrentTime'
+        references:
+          $ref: '#/components/schemas/Reference'
+      required:
+        - entry
+        - references
+
+    Metrics:
+      type: object
+      properties:
+        agenciesWithCoverageCount:
+          type: integer
+          description: Number of agencies in agencyIDs.
+        agencyIDs:
+          type: array
+          description: The agencies this response reports on.
+          items:
+            type: string
+        scheduledTripsCount:
+          type: object
+          description: Blocks active at the request time, per agency.
+          additionalProperties:
+            type: integer
+        realtimeRecordsTotal:
+          type: object
+          description: Records in the latest poll of every real-time feed covering the agency.
+          additionalProperties:
+            type: integer
+        realtimeTripCountsMatched:
+          type: object
+          description: Active real-time records whose trips resolve against the static schedule.
+          additionalProperties:
+            type: integer
+        realtimeTripCountsUnmatched:
+          type: object
+          description: Number of entries in realtimeTripIDsUnmatched.
+          additionalProperties:
+            type: integer
+        realtimeTripIDsUnmatched:
+          type: object
+          description: Real-time trip IDs that don't resolve against the static schedule.
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        stopIDsMatchedCount:
+          type: object
+          description: Real-time stop IDs that resolve against the static schedule.
+          additionalProperties:
+            type: integer
+        stopIDsUnmatchedCount:
+          type: object
+          description: Number of entries in stopIDsUnmatched.
+          additionalProperties:
+            type: integer
+        stopIDsUnmatched:
+          type: object
+          description: Real-time stop IDs that don't resolve against the static schedule.
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        timeSinceLastRealtimeUpdate:
+          type: object
+          description: Seconds since the agency's real-time feeds last updated. Agencies that no feed covers may be missing.
+          additionalProperties:
+            type: integer
+      required:
+        - agenciesWithCoverageCount
+        - agencyIDs
+        - scheduledTripsCount
+        - realtimeRecordsTotal
+        - realtimeTripCountsMatched
+        - realtimeTripCountsUnmatched
+        - realtimeTripIDsUnmatched
+        - stopIDsMatchedCount
+        - stopIDsUnmatchedCount
+        - stopIDsUnmatched
+        - timeSinceLastRealtimeUpdate
+
+    MetricsResponse:
+      type: object
+      properties:
+        entry:
+          $ref: '#/components/schemas/Metrics'
         references:
           $ref: '#/components/schemas/Reference'
       required:

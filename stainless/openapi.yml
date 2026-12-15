@@ -2276,6 +2276,11 @@ components:
         totalDistanceAlongTrip:
           type: number
           description: Total length of the trip, in meters.
+        vehicleFeatures:
+          type: array
+          items:
+            type: string
+          description: Features of the transit vehicle currently serving the trip, as reported by the server. Empty when it has none.
         vehicleId:
           type: string
           description: ID of the transit vehicle currently serving the trip.
@@ -2319,8 +2324,6 @@ components:
 
       required:
         - tripId
-        - schedule
-        - status
 
     TripSchedule:
       type: object

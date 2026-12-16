@@ -1623,6 +1623,9 @@ components:
           type: array
           items:
             type: string
+        ttsStopName:
+          type: string
+          description: Text-to-speech readable version of the stop name (from GTFS stops.tts_stop_name).
         wheelchairBoarding:
           type: string
       required:

@@ -1660,6 +1660,9 @@ components:
           type: string
         tripShortName:
           type: string
+        wheelchairAccessible:
+          type: string
+          description: Wheelchair accessibility of the trip (ACCESSIBLE or NOT_ACCESSIBLE, from GTFS trips.wheelchair_accessible).
       required:
         - id
         - routeId
